@@ -171,6 +171,8 @@ h2{font-family:var(--font-display); font-weight:700; font-size:clamp(1.9rem,4.2v
 .flow b{font-weight:500; color:var(--ink)}
 .stack{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:4px}
 .stack span{font:500 .76rem/1 var(--font-mono); padding:6px 8px; border-radius:6px; background:var(--accent-soft); color:var(--ink)}
+.proj-link{align-self:flex-start; font:500 .82rem var(--font-mono); color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:1px}
+.proj-link:hover{color:var(--ink)}
 
 /* timeline */
 .timeline{display:grid; gap:0; border-top:1px solid var(--line)}
@@ -291,6 +293,26 @@ h2{font-family:var(--font-display); font-weight:700; font-size:clamp(1.9rem,4.2v
       </div>
 
       <div class="projects">
+        <article class="proj">
+          <div class="proj-meta"><span lang="fr">Open source · Solaire PAYG</span><span lang="en">Open source · Solar PAYG</span><span lang="fr">5 pays</span><span lang="en">5 countries</span></div>
+          <h3><span lang="fr">Solar PAYG Analytics : dbt + Apache Superset</span><span lang="en">Solar PAYG Analytics: dbt + Apache Superset</span></h3>
+          <p lang="fr">Une stack analytique complète pour un distributeur de kits solaires à crédit, remboursés par mobile money. Une seule commande construit tout, des données au dashboard.</p>
+          <p lang="en">An end-to-end analytics stack for a solar business selling kits on credit, repaid through mobile money. One command builds everything, from raw data to dashboard.</p>
+          <ul lang="fr">
+            <li>Taux de remboursement, PAR30, jours de retard et courbes de collecte par cohorte, sur des données synthétiques réalistes (doublons, dévaluation).</li>
+            <li>Dashboard Superset provisionné <i>as code</i> via l'API REST, idempotent, et sélecteur USD / devise locale sans « field parameters ».</li>
+            <li>25 tests dbt dont un rapprochement snapshot / paiements ; CI GitHub Actions de bout en bout contre un vrai Superset 6.0.</li>
+          </ul>
+          <ul lang="en">
+            <li>Repayment rate, PAR30, days in arrears and cohort collection curves, on realistic synthetic data (duplicates, devaluation).</li>
+            <li>Superset dashboard provisioned as code through the REST API, idempotent, with a USD / local-currency toggle and no field parameters.</li>
+            <li>25 dbt tests including a snapshot-to-payments reconciliation; end-to-end GitHub Actions CI against a real Superset 6.0.</li>
+          </ul>
+          <div class="flow" aria-label="pipeline">generator <i>→</i> raw <i>→</i> stg_ <i>→</i> int_ <i>→</i> <b>fct_contract_monthly</b> <i>→</i> rpt_ <i>→</i> Superset</div>
+          <div class="stack"><span>dbt</span><span>Apache Superset</span><span>Postgres</span><span>Python</span><span>Docker</span><span>GitHub Actions</span></div>
+          <a class="proj-link" href="https://github.com/ibra6c/solar-payg-analytics" target="_blank" rel="noopener"><span lang="fr">Voir le code sur GitHub</span><span lang="en">View the code on GitHub</span> ↗</a>
+        </article>
+
         <article class="proj">
           <div class="proj-meta"><span>BBOXX</span><span>RW · KE · CD · NG · GH</span></div>
           <h3><span lang="fr">Reporting GOGLA multi-pays</span><span lang="en">Multi-country GOGLA reporting</span></h3>
